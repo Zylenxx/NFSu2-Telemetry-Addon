@@ -1,0 +1,73 @@
+    <div id="nfs-telemetry">
+	<div class="telf">
+		<h1 class="tel">Telemetry</h1>
+	</div>
+	<div class="ct engine">
+		<hd class="tel">Engine</hd><p class="tel">Power:
+
+			<c class="bhp">--- BHP</c></p><p class="tel">RPM:
+
+			<c class="rpm" style="color:var(--rpmc)">—</c></p><p class="tel">Turbo:
+
+			<c class="turb">-- Bar</c></p>
+		</div>
+		<div class="ct vehicle">
+			<hd class="tel">Vehicle</hd>
+			<p class="tel">Speed:
+
+				<c class="spd">— KPH</c></p>
+			<p class="tel">NOS:
+
+				<c class="nos">— bottles</c></p>
+			<p class="tel">Gear:
+
+				<c class="gear">—</c></p>
+			<p class="tel">Drift Angle:
+
+				<c class="drangle">--°</c>
+			</p>
+	</div>
+	
+	<barcont class="throttle">
+		<knub style="bottom:var(--t)"></knub>
+		<p class="rt">Throttle</p>
+	</barcont>
+
+	<barcont class="brake">
+		<knub style="bottom:var(--b)"></knub>
+		<p class="rt">Brake</p>
+	</barcont>
+	<carstatecontainer>
+	    <hd class="tel">Wheels</hd>
+		<desc>This basically contains all the shi</desc>
+        <csc class="frontleft" style="transform:rotate(var(--s))">fl
+        <slipelement class="flse" style="transform:scaleX(var(--fl_se))"></slipelement>
+        </csc>
+        <csc class="frontright" style="transform:rotate(var(--s))">fr
+        <slipelement class="frse" style="transform:scaleX(var(--fr_se))"></slipelement>
+        </csc>
+        <csc class="rearleft">rl
+        <slipelement class="rlse" style="transform:scaleX(var(--rl_se))"></slipelement>
+        </csc>
+        <csc class="rearright">rr
+        <slipelement class="rrse" style="transform:scaleX(var(--rr_se))"></slipelement>
+        </csc>
+    </carstatecontainer>
+    <gforcem>
+        
+        <gfp>
+            <axis style="transform:rotate(90deg)"></axis>
+            <axis>Inertia</axis>
+            <dot style="top:var(--dx);left:var(--dy)">
+        </dot>
+		
+		<canvas id="canv_histogram">
+            
+            
+        </canvas>
+		
+        </gfp>
+
+        
+    </gforcem>
+</div>

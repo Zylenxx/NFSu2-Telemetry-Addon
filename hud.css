@@ -1,0 +1,202 @@
+    #nfs-telemetry :root {
+    --t: 0%;
+    --b: 0%;
+}
+
+#nfs-telemetry div.telf, #nfs-telemetry div.ct
+{
+pointer-events:none;
+display:inline-block;
+position:absolute;
+border-radius:16px;
+background:#000c;
+width:160px;
+border:3px solid #b3c897;
+box-sizing:border-box;
+}
+#nfs-telemetry h1.tel{
+font:italic 2em Helvetica;
+color:#b9e07e;
+margin:3px 12px 3px 12px;
+}
+#nfs-telemetry p.tel{
+font:bold 1.4em Helvetica;
+color:#fff7;
+white-space:pre-line;
+margin:0px -1px -1px;
+padding:1em;
+text-align:right;
+}
+#nfs-telemetry c{
+color:#be7;
+font-size:20px;
+}
+#nfs-telemetry hd.tel{
+display:block;
+position:relative;
+text-align:right;
+font:1.5em Helvetica;
+background:#b3c89750;
+color:#be7;
+padding:2px 8px 2px 8px;
+margin:0px 0px 0px 0px;
+}
+#nfs-telemetry barcont {
+	display:block;
+    position: absolute;
+    width: 10px;
+    height: 150px;
+    border-radius: 10px;
+	animation:linear-gradient 0.1s linear infinite;
+}
+
+#nfs-telemetry knub {
+	display:block;
+    position: absolute;
+    background-image: radial-gradient(circle, white 60%, black 70%);
+    color: transparent;
+    width: 16px;
+    height: 16px;
+    margin: -3px;
+    border-radius: 8px;
+	animation:bottom 0.1s linear infinite;
+}
+#nfs-telemetry carstatecontainer {
+    display:block;
+    position: absolute;
+    width:150px;
+    height:200px;
+    margin:5px;
+    bottom:5%;
+	right:5%;
+    border:4px solid #b3c897;
+    border-radius:16px;
+    background:#000c;
+}
+#nfs-telemetry .throttle {
+    background-image: linear-gradient(
+        to top,
+        #be5 var(--t),
+        #000c var(--t)
+    );
+    bottom: 5%;
+    left:6.5%;
+}
+
+#nfs-telemetry .brake {
+    background-image: linear-gradient(
+        to top,
+        #a32 var(--b),
+        #000c var(--b)
+    );
+    bottom: 5%;
+    left:10%;
+}
+
+#nfs-telemetry .rt{
+    transform: rotate(-90deg) translate(-45px,-15px);
+    font-family:Helvetica;
+    font-style:italic;
+    font-size:1em;
+    letter-spacing:0.15em;
+    font-weight:bold;
+    color:#fff;
+}
+#nfs-telemetry csc{
+  display:block;
+  position:absolute;
+  border:2px solid #be7;
+  width:22px;
+  height:50px;
+  color:transparent;
+}
+
+#nfs-telemetry gfp{
+    display:block;
+    position:absolute;
+    width:150px;
+    height:150px;
+    border:2px solid transparent;
+    border-radius:75px;
+    background-image:repeating-radial-gradient(circle,#be74 0%,#be74 24%,#be7c 24%,#be7c 25%,#be7c 26%);
+    right:5.1%;
+    bottom:28%;
+    overflow:clip;
+    overflow-clip-margin:20px;
+}
+#nfs-telemetry axis{
+    display:block;
+    position:Absolute;
+    top:50%;
+    left:0%;
+    background:#be7c;
+    width:150px;
+    height:2px;
+    font:italic bold 15px Helvetica;
+    color:#fff8;
+    text-align:right;
+}
+
+#nfs-telemetry dot{
+    display:block;
+    position: Absolute;
+    background-image: radial-gradient(circle, white 50%, black 60%);
+    color: transparent;
+    width: 10px;
+    height: 10px;
+    margin: -4px 0px 0px -5px;
+    border-radius: 5px;
+    top:50%;
+    left:50%;
+}
+
+#nfs-telemetry .frontleft{
+ top:15%;
+ left:20%;
+ transform:rotate(var(--s));
+}
+#nfs-telemetry .frontright{
+ top:15%;
+ right:20%;
+ transform:rotate(var(--s));
+}
+
+#nfs-telemetry .rearleft{
+ bottom:15%;
+ left:20%;
+}
+#nfs-telemetry .rearright{
+ bottom:15%;
+ right:20%;
+}
+
+#nfs-telemetry slipelement{
+    display:block;
+    position:Absolute;
+    background:blue;
+    left:0%;
+    right:0%;
+    top:0%;
+    width:100%;
+    height:100%;
+    transform-origin:center;
+    animation:transform 0.1s linear infinite;
+}
+#nfs-telemetry canv_histogram{
+    display:block;
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+/* Panel positions: edit these values to move the HUD. */
+#nfs-telemetry .telf { top:5%; left:5%; }
+#nfs-telemetry .engine { top:15%; right:5%; }
+#nfs-telemetry .vehicle { top:15%; left:5%; }
+
+/* moar fixes*/
+#nfs-telemetry div.ct {overflow:clip;}
+#nfs-telemetry desc {color:transparent;}
+
+    
+    

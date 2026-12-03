@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "NFSu2.xyz - Telemetry Addon",
+    "version": "0.1.4",
+    "description": "func_telemetryUI [LOCAL]",
+    "author": "Zylenxx",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://nfsu2.xyz/*"
+            ],
+            "css": [
+                "hud.css"
+            ],
+            "js": [
+                "func.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "hud.html"
+            ],
+            "matches": [
+                "https://nfsu2.xyz/*"
+            ]
+        }
+    ]
+}
