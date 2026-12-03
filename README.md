@@ -16,6 +16,6 @@ Currently Available Features:
 
  The following features will need future updates and may not be fully available, requiring the user to obtain and parse these locally if mentioned:
   - BHP and turbo display (They kind of need like a parsed globalB.bun file because the game doesnt actually return that)
-  - Drift Angle (an update will add this later; This is not being supplied and currently does not exist in the website itself outside of dyno testing and drift races)
+  - Drift Angle (an update of frikandel has added this during drift mode; This might not be added and objects might be moved to have it be in view)
   - Color Scheme (This requires reading your car and savefile; This might be impossible for now until these have been exposed for local use.)
   - Native F9 Menu integration (This is impossible as the F9 menu is abstracted and inserting columns for use in mods is currently not possible)
