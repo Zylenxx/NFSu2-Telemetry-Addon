@@ -10,7 +10,106 @@
 // Should this extension become a source for unfair play and attempts of cheating, the github repo will be closed.
 
 // in logs, this will show up as " [MOD] func_telemetryUI " , this is for convenience when having unfiltered logs with the main game debugging content within it. 
+// known cached contents of [content]:
+/*
+accel : vec3    
+airborne : boolean
+angvel : vec3
+brake : int
+car: boolean
+carKey: UID int
+carModel : String Model
+clutch: int
+distance: float Drivendistance
+dt: float lastframeSeconds
+engineload: float number
+events:
+    shiftsUp: int counter
+    shiftsDown: int counter
+    
+    impacts: int counter
+    impactDv: float lengthForce
+    impactDir: vec3
+    impactSpeed: float impactSpeed_mps
+    
+    landingAir: float timeToTouchdown
+    landingSpeed: float landSpeed_mps
+    landings: int counter
+    nitrousStarts: int counter
+    
+frame: int frame
+gear: int gear
+handbrake: int
+manual: float setting_transmission
+nfsu2: string "car"
 
+nitrous: float bottles
+nitrousOn: boolean NOS_equipped
+
+pitch: float
+yaw: float
+roll: float
+
+pos: vec3
+race:
+    bestLap: float? laptime
+    driftPending: int drifting
+    driftScore: int score
+    kind: string Raceindentifier
+    lap: int lap
+    lapTime: float? runninglaptime
+    laps: int laps_event
+    lastLap: float? lastlaptime
+    position: int raceposition
+    raceTime: float totalracetime
+    racers: int racercount
+
+rain: int raining
+
+rpm: float RPMcurrent
+rpmIdle: float? idleRPM
+rpmMax: float? RPMrevlimit
+rpmRedline: float? rpmRedline
+
+speed: float speed_mps
+
+state:
+    autopilot: boolean  -  unused , part of v1.2 and acts like traffic when true
+    countdown: boolean  - true when countdown is going
+    cutscene: boolean - player is in a pre race camera cutscene
+    driving: boolean - actively driving
+    drone: boolean - true when drone is out
+    finished: boolean - true when race is finished
+    menu: boolean - true when menu is open (NOT F9!)
+    network: boolean - undocumented
+    paused: boolean - true when in the inbox, map or tabbed out
+    photo: boolean - true when in photo Mode
+    race: boolean - true when in a race (or outrun?)
+    replay: boolean - true when in a replay viewer
+    roam: boolean - true while in explore mode (or free run?)
+    skate: boolean - true while the skater is out 
+    world: boolean - undocumented, maybe if car is within the main world and not subworlds
+    
+steer: float steerinput
+steerAngle: float actualSteering
+
+throttle: float throttleinput
+time: float time_Seconds
+v: int visible?
+
+vel: vec3
+velLocal: vec3
+wet: float rainshaderamount
+wheels:
+    Array [fl,fr,rl,rr]
+    ground: boolean
+    slipLat: float
+    slipLong: float
+    spin: float
+    surface: string Indentifier
+    susp: float compression
+
+*/
 
 //Enjoy!
 
@@ -27,6 +126,7 @@ _G.lastReceived=-Infinity;
 _G.active=false;
 _G.id = 'nfs-telemetry';
 _G.retrycounter=0;
+_G.cachedcontent=[];
 
 _C.Valid = false;
 _C.NOS = 0;
@@ -34,6 +134,8 @@ _C.Steer = 0.00;
 _C.TurboState = 0.00;
 _C.WheelGroundedState = [false,false,false,false];
 _C.inertia = [];
+_C.driftAngle = 0;
+
 
 // RADIANTS TO DEGREES
 RTD = 57.2958;
@@ -106,9 +208,19 @@ async function init(){
       root.style.setProperty('display',telVisible?'block':'none','important');
       console.log("[MOD] func_telemetryUI UI Visibility:"+telVisible);
     }
+    
+    // use this for debugging purposes and to recheck available values
+    /*
+    if(e.code==='F7'&&!e.repeat){
+        console.log("[MOD] func_telemetryUI EVENTS_CONTENT:");
+        console.log(_G.cachedcontent);
+        console.log("[MOD] func_telemetryUI EVENTS_CONTENT.CAR:");
+        console.log(_G.active);
+    }
+    */
   }, true);
   console.log("[MOD] func_telemetryUI docevntls Finished");
-
+  
   window.addEventListener('message', receive);
   _G.retry = setInterval(request, 2000);
   request();
@@ -165,6 +277,21 @@ function ic_draw(pt) {
     }
 }
 
+// credits to vully for this function!!!!!
+function getDrAng(car){
+    const v = car.velLocal;
+    const fwd = v?.[0] ?? v?.x;
+    const lat = v?.[1] ?? v?.y;
+    if (!Number.isFinite(fwd)|| !Number.isFinite){
+        return '--°'
+    }
+    if (Math.hypot(fwd,lat)<1){
+        return '0.0°'
+    }
+    return (Math.abs(Math.atan2(lat, fwd)) * 180 / Math.PI).toFixed(1) + '°';
+}
+
+
 function gmeterTele(cur, hist) {
     const tps = 33;
     const hist_len = 4;
@@ -196,7 +323,9 @@ function updateRPMC(A,B){
     if(A>B){col=redline} else {col=normal};
     root.style.setProperty('--rpmc',`${col}`);
 }
-
+function frac(a){
+    return a-Math.trunc(a);
+}
 function resetTelemetry(){
   telemetry({rpm:'—', spd:'— KPH', nos:'— bottles', gear:'—'});
 }
@@ -257,7 +386,7 @@ function receive(event){
             spd:fmt(content.speed, 3.6)+" KPH",
             nos:fmt(content.nitrous, 1, 2)+" bottles",
             gear:(content.gear === -1 ? 'R' : content.gear === 0 ? 'N' : fmt(content.gear)),
-            drangle:'--°',
+            drangle:_C.driftAngle,
         });
         setThrottle(content.throttle*100);
         setBrake(content.brake*100);
@@ -265,9 +394,11 @@ function receive(event){
         parseWheelColor(content.wheels.slipLat,content.wheels.ground);
         let gcg = getCurGrav(content.accel);
         _C.inertia=gmeterTele(gcg,_C.inertia);
+        _C.driftAngle = getDrAng(content);
         updateDot(gcg);
         updateRPMC(content.rpm,content.rpmRedline);
         ic_draw(_C.inertia);
+   //console.log("[MOD] func_telemetryUI debugging: "+content.drift_slip)
    // console.log("[MOD] func_telemetryUI tick")
 };
 
