@@ -15,8 +15,9 @@ Currently Available Features:
  - Current Wheel slip state
  - Throttle and Brake inputs
  - Drift Angle (thanks to vully!)
-
+ - Steering input display
+ 
  The following features will need future updates and may not be fully available, requiring the user to obtain and parse these locally if mentioned:
-  - BHP and turbo display (They kind of need like a parsed globalB.bun file because the game doesnt actually return that)
+  - BHP display (That kind of needs like a parsed globalB.bun file because the game doesnt actually return that)
   - Color Scheme (This requires reading your car and savefile; This might be impossible for now until these have been exposed for local use.)
   - Native F9 Menu integration (This is impossible as the F9 menu is abstracted and inserting columns for use in mods is currently not possible)
