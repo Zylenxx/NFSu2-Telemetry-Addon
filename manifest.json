@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "NFSu2.xyz - Telemetry Addon",
-    "version": "0.1.4",
+    "version": "0.1.6",
     "description": "func_telemetryUI [LOCAL]",
     "author": "Zylenxx",
     "content_scripts": [
