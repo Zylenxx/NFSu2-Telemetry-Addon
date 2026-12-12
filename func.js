@@ -210,13 +210,13 @@ async function init(){
     }
     
     // use this for debugging purposes and to recheck available values
-
-    if(e.code==='F7'&&!e.repeat){
-        console.log("[MOD] func_telemetryUI EVENTS_CONTENT:");
-        console.log(_G.cachedcontent);
-        console.log("[MOD] func_telemetryUI EVENTS_CONTENT.CAR:");
-        console.log(_G.active);
-    }
+   // i keep forgetting to disable this each update im sorry
+   // if(e.code==='F7'&&!e.repeat){
+   //     console.log("[MOD] func_telemetryUI EVENTS_CONTENT:");
+   //     console.log(_G.cachedcontent);
+   //     console.log("[MOD] func_telemetryUI EVENTS_CONTENT.CAR:");
+   //     console.log(_G.active);
+   // }
  
   }, true);
   console.log("[MOD] func_telemetryUI docevntls Finished");
