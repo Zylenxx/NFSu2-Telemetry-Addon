@@ -188,6 +188,30 @@ margin:0px 0px 0px 0px;
     width:100%;
     height:100%;
 }
+#nfs-telemetry .steerIndicator{
+	color:white;
+	font:italic bold 12px Helvetica;
+	display:block;
+	position:absolute;
+    bottom:27%;
+	left: 6.5%;
+	width:80px;
+    height:80px;
+    border-radius:40px;
+	text-align:center;
+	background:transparent;
+    margin:0px;
+    overflow:clip;
+}
+#nfs-telemetry steerinput{
+    display:block;
+	position:relative;
+    margin:0;
+    width:100%;
+    height:100%;
+    background-image:conic-gradient(from var(--steerinput), red 0deg , red 2deg ,#bf4 3deg, #bf4 9deg, transparent 10deg, transparent 350deg, #bf4 351deg, #bf4 357deg ,red 358deg ,red 360deg),
+    radial-gradient(circle,transparent 52%,#bf4 53%);
+}
 
 /* Panel positions: edit these values to move the HUD. */
 #nfs-telemetry .telf { top:5%; left:5%; }
@@ -197,6 +221,3 @@ margin:0px 0px 0px 0px;
 /* moar fixes*/
 #nfs-telemetry div.ct {overflow:clip;}
 #nfs-telemetry desc {color:transparent;}
-
-    
-    
