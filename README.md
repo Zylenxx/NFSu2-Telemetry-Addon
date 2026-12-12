@@ -3,7 +3,8 @@ An addon in form of a browser extension for NFSu2 that reads locally available d
 F10 to toggle it on. Intended to make use of the Hud-Off mode which runs on the same key.
 
 
-<img width="1766" height="995" alt="image" src="https://github.com/user-attachments/assets/06648810-3db7-4b25-a33b-f5a43f144901" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/55042a87-e41f-47a5-a1bc-4a8ddf5af00c" />
+
 
 Currently Available Features:
  - Speed display
