@@ -210,14 +210,14 @@ async function init(){
     }
     
     // use this for debugging purposes and to recheck available values
-    /*
+
     if(e.code==='F7'&&!e.repeat){
         console.log("[MOD] func_telemetryUI EVENTS_CONTENT:");
         console.log(_G.cachedcontent);
         console.log("[MOD] func_telemetryUI EVENTS_CONTENT.CAR:");
         console.log(_G.active);
     }
-    */
+ 
   }, true);
   console.log("[MOD] func_telemetryUI docevntls Finished");
   
@@ -335,9 +335,11 @@ function setThrottle(value) {
 function setBrake(value) {
     root.style.setProperty('--b', `${value}%`);
 }
-function setSteer(value){
+function setSteer(value,inputvalue){
     const conv = -value*RTD;
+    const conv2= 0.25*inputvalue;
     root.style.setProperty('--s', `${conv}deg`);    
+    root.style.setProperty('--steerinput',`${conv2}turn`);
 }
 function whprop(value,value2){
    return Math.max(0,value2*Math.min((100-(Math.abs(value)*3.6))));
@@ -382,7 +384,7 @@ function receive(event){
         telemetry({
             bhp:'--- BHP',
             rpm:fmt(content.rpm),
-            turb:'-- Bar',
+            turb:(content.turbo == 1)? fmt(content.boost,40)+' PSI' : 'None (NA)',
             spd:fmt(content.speed, 3.6)+" KPH",
             nos:fmt(content.nitrous, 1, 2)+" bottles",
             gear:(content.gear === -1 ? 'R' : content.gear === 0 ? 'N' : fmt(content.gear)),
@@ -390,7 +392,7 @@ function receive(event){
         });
         setThrottle(content.throttle*100);
         setBrake(content.brake*100);
-        setSteer(content.steerAngle);
+        setSteer(content.steerAngle,content.steer);
         parseWheelColor(content.wheels.slipLat,content.wheels.ground);
         let gcg = getCurGrav(content.accel);
         _C.inertia=gmeterTele(gcg,_C.inertia);
@@ -398,6 +400,7 @@ function receive(event){
         updateDot(gcg);
         updateRPMC(content.rpm,content.rpmRedline);
         ic_draw(_C.inertia);
+        _G.cachedcontent=content;
    //console.log("[MOD] func_telemetryUI debugging: "+content.drift_slip)
    // console.log("[MOD] func_telemetryUI tick")
 };
