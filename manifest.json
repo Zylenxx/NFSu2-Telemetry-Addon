@@ -4,6 +4,13 @@
     "version": "0.1.6",
     "description": "func_telemetryUI [LOCAL]",
     "author": "Zylenxx",
+    "icons": [
+        {
+          "src": "/favicon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+    ],
     "content_scripts": [
         {
             "matches": [
